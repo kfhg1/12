@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الصفحة الرئيسية - منصة ذكرني</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    body { margin: 0; font-family: Tahoma, sans-serif; background-color: #f8f9fa; }
+    header { background-color: #006c35; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    nav a { color: white; text-decoration: none; margin-left: 15px; font-weight: bold; }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to right, #e0f2e9, #f0f4f3);
+    }
+    .hero h2 { font-size: 2rem; color: #004d24; }
+    .hero p { font-size: 1.2rem; color: #333; max-width: 600px; margin: 20px auto; }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px auto;
+      max-width: 1000px;
+    }
+    .feature {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 280px;
+      text-align: center;
+    }
+    .feature i {
+      font-size: 2.5rem;
+      color: #006c35;
+      margin-bottom: 15px;
+    }
+    .feature h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #004d24;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #004d24, #006c35);
+      color: #e0f2e9;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1000px;
+      margin: auto;
+      gap: 30px;
+    }
+    .footer-section {
+      flex: 1 1 250px;
+      background: rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .footer-section h3 {
+      font-size: 1.2rem;
+      color: #a4d29f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-section a {
+      color: #d0f0c0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* إشعار الاستبيان */
+    #survey-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ffffff;
+      border: 2px solid #006c35;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 320px;
+      z-index: 9999;
+    }
+    #survey-notification p {
+      margin: 0 0 10px;
+      color: #004d24;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>منصة ذكرني</h1>
+    <nav>
+      <a href="login.html">تسجيل الدخول</a>
+      <a href="review.html">جدول المراجعة</a>
+      <a href="assistant.html">المساعد الذكي</a>
+      <a href="community.html">المجتمع التعليمي</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>أهلاً بك في منصة ذكرني ✨</h2>
+    <p>منصة تعليمية تساعدك على تنظيم مذاكرتك، مراجعة دروسك، التفاعل مع المجتمع، واستخدام أدوات ذكية لتسهيل التعلم.</p>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h3>جدول المراجعة</h3>
+      <p>نظم وقتك بكل سهولة.</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-robot"></i>
+      <h3>المساعد الذكي</h3>
+      <p>احصل على إجابات فورية لاستفساراتك الدراسية.</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-users"></i>
+      <h3>المجتمع التعليمي</h3>
+      <p>شارك وتفاعل مع زملائك واطرح أورادك وملاحظاتك.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section"><h3><i class="fa-solid fa-headset"></i> الدعم الفني</h3><p>جامعة جازان هنا لخدمتك دائمًا.</p></div>
+      <div class="footer-section"><h3><i class="fa-solid fa-phone"></i> رقم التواصل</h3><p><a href="tel:+966173295000">0173295000</a></p></div>
+      <div class="footer-section"><h3><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</h3><p><a href="mailto:ccc@jazanu.edu.sa">ccc@jazanu.edu.sa</a></p></div>
+    </div>
+  </footer>
+
+  <script>
+    // عرض إشعار الاستبيان عند الرجوع من صفحات محددة
+    const pagesToTrack = ["review.html", "assistant.html", "community.html"];
+    const referrer = document.referrer;
+    const cameFromTrackedPage = pagesToTrack.some(page => referrer.includes(page));
+
+    if (cameFromTrackedPage) {
+      showSurveyNotification();
+    }
+
+    function showSurveyNotification() {
+      const notif = document.createElement('div');
+      notif.id = 'survey-notification';
+      notif.innerHTML = `
+        <div class="notif-content">
+          <p>نرجو منك المشاركة في الاستبيان وإرسال ردك لتقييم الخدمة المقدمة في الصفحة السابقة.</p>
+          <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+            <a href="survey.html" style="background-color: #006c35; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold;">مشاركة في الاستبيان</a>
+            <button id="closeNotif" style="background-color: #ccc; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">إغلاق</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(notif);
+      document.getElementById('closeNotif').addEventListener('click', () => {
+        notif.remove();
+      });
+    }
+  </script>
+</body>
+</html>
